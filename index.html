@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس الملابس — Arabic Clothes Lesson</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#fff0f6;direction:rtl;min-height:100vh}
+header{background:linear-gradient(135deg,#ff6eb4,#e91e8c);color:#fff;padding:1.5rem 1rem;text-align:center}
+header h1{font-size:24px;margin-bottom:6px}
+header p{font-size:14px;opacity:0.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:0.75rem 1rem;background:#fff;border-bottom:2px solid #fce4ec;justify-content:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(233,30,140,0.1)}
+.nav-btn{padding:8px 16px;border-radius:20px;border:1.5px solid #e91e8c;background:#fff;color:#e91e8c;cursor:pointer;font-size:13px;font-family:'Segoe UI',sans-serif;transition:all 0.2s;font-weight:600}
+.nav-btn:hover,.nav-btn.active{background:#e91e8c;color:#fff}
+.page{display:none;padding:1.25rem 1rem;max-width:700px;margin:0 auto}
+.page.active{display:block}
+h2{font-size:20px;font-weight:700;color:#c2185b;margin-bottom:1rem;text-align:center}
+h3{font-size:16px;font-weight:600;color:#ad1457;margin-bottom:0.75rem;text-align:center}
+
+/* Word cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:1.5rem}
+.word-card{background:#fff;border:2px solid #f8bbd0;border-radius:16px;padding:1.25rem 1rem;text-align:center;transition:all 0.2s;box-shadow:0 2px 8px rgba(233,30,140,0.07)}
+.word-card:hover{border-color:#e91e8c;box-shadow:0 4px 16px rgba(233,30,140,0.15);transform:translateY(-2px)}
+.word-card .emoji{font-size:42px;margin-bottom:10px}
+.word-card .arabic{font-size:20px;font-weight:700;color:#880e4f;margin-bottom:4px}
+.word-card .english{font-size:13px;color:#9e9e9e;margin-bottom:10px}
+.sound-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;border:1.5px solid #e91e8c;background:#fff0f6;color:#e91e8c;cursor:pointer;font-size:13px;font-family:'Segoe UI',sans-serif;font-weight:600;transition:all 0.2s}
+.sound-btn:hover,.sound-btn.playing{background:#e91e8c;color:#fff}
+
+/* Section boxes */
+.section-box{background:#fff;border-radius:16px;padding:1.25rem;margin-bottom:1rem;border:1.5px solid #f8bbd0;box-shadow:0 2px 8px rgba(233,30,140,0.06)}
+.rule-box{border:1.5px solid #f8bbd0;border-radius:10px;padding:0.85rem;margin:8px 0;background:#fff9fb}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;margin:2px;font-weight:600}
+.tag-m{background:#e3f2fd;color:#1565c0}
+.tag-f{background:#fce4ec;color:#880e4f}
+.note-box{background:#fff8e1;border:1.5px solid #ffe082;border-radius:10px;padding:0.85rem;margin-bottom:1rem;font-size:13px;color:#5d4037;line-height:2}
+
+/* Color cards */
+.color-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:1.5rem}
+.color-card{border-radius:16px;padding:1rem;text-align:center;border:2px solid transparent;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.color-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.15)}
+.color-card .arabic{font-size:18px;font-weight:700;margin-bottom:4px}
+.color-card .english{font-size:12px;opacity:0.8;margin-bottom:8px}
+
+/* Sentences */
+.sentence-card{background:#fff;border:1.5px solid #f8bbd0;border-radius:14px;padding:1rem 1.25rem;margin-bottom:10px;box-shadow:0 2px 6px rgba(233,30,140,0.06)}
+.sentence-arabic{font-size:18px;font-weight:600;color:#880e4f;margin-bottom:4px;line-height:1.7}
+.sentence-english{font-size:13px;color:#9e9e9e;direction:ltr;margin-bottom:6px}
+.sentence-note{font-size:12px;color:#e91e8c;font-weight:600}
+
+/* Pattern box */
+.pattern-box{background:linear-gradient(135deg,#fce4ec,#fff0f6);border:2px dashed #f48fb1;border-radius:14px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.pattern-text{font-size:16px;font-weight:700;color:#880e4f;line-height:2.2;direction:rtl}
+.pattern-sub{font-size:13px;color:#9e9e9e;direction:ltr}
+
+/* Quiz */
+.quiz-wrap{background:#fff;border-radius:16px;padding:1.5rem;border:1.5px solid #f8bbd0;box-shadow:0 2px 10px rgba(233,30,140,0.07)}
+.score-row{display:flex;gap:20px;justify-content:center;margin-bottom:1.25rem}
+.score-item{text-align:center}
+.score-num{font-size:28px;font-weight:700}
+.score-lbl{font-size:12px;color:#9e9e9e}
+.quiz-q{font-size:20px;font-weight:700;color:#880e4f;margin-bottom:1.25rem;direction:rtl;text-align:center;min-height:60px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.quiz-opt{padding:14px;border-radius:12px;border:2px solid #f8bbd0;background:#fff9fb;cursor:pointer;font-size:15px;font-weight:600;color:#880e4f;font-family:'Segoe UI',sans-serif;direction:rtl;transition:all 0.2s}
+.quiz-opt:hover{border-color:#e91e8c;background:#fce4ec}
+.quiz-opt.correct{background:#e8f5e9;border-color:#4caf50;color:#2e7d32}
+.quiz-opt.wrong{background:#ffebee;border-color:#e53935;color:#c62828}
+
+/* Activity */
+.act-col-title{text-align:center;font-size:13px;font-weight:700;color:#9e9e9e;margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid #f8bbd0}
+.act-item{padding:0.85rem;border-radius:12px;border:2px solid #f8bbd0;background:#fff;cursor:pointer;text-align:center;transition:all 0.2s;margin-bottom:8px}
+.act-item:hover{border-color:#e91e8c;background:#fff0f6}
+.act-item.selected{border-color:#e91e8c;background:#fce4ec;box-shadow:0 2px 10px rgba(233,30,140,0.2)}
+.act-item.matched{border-color:#4caf50;background:#e8f5e9;pointer-events:none}
+.act-item.wrong-flash{border-color:#e53935;background:#ffebee;animation:shake 0.4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.act-emoji{font-size:28px;margin-bottom:4px}
+.act-text{font-size:14px;font-weight:700;color:#880e4f}
+.act-sent{font-size:13px;font-weight:600;color:#880e4f;direction:rtl;line-height:1.5}
+.result-banner{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:2px solid #4caf50;border-radius:16px;padding:1.5rem;text-align:center;margin-top:1rem}
+
+/* Buttons */
+.btn{padding:10px 24px;border-radius:24px;border:2px solid #e91e8c;background:#fff;color:#e91e8c;cursor:pointer;font-family:'Segoe UI',sans-serif;font-size:14px;font-weight:700;transition:all 0.2s;margin:4px}
+.btn:hover{background:#e91e8c;color:#fff}
+.btn-primary{background:#e91e8c;color:#fff}
+.btn-primary:hover{background:#c2185b;border-color:#c2185b}
+.flex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✨ درس المفردات العربية ✨</h1>
+  <p>👗 الملابس — Clothes 🧢 &nbsp;|&nbsp; مفردات · ألوان · جمل · اختبار · نشاط</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showPage('vocab',this)">📖 المفردات</button>
+  <button class="nav-btn" onclick="showPage('colors',this)">🎨 الألوان</button>
+  <button class="nav-btn" onclick="showPage('sentences',this)">💬 الجمل</button>
+  <button class="nav-btn" onclick="showPage('quiz',this)">🎮 اختبار</button>
+  <button class="nav-btn" onclick="showPage('activity',this)">🌸 نشاط</button>
+</nav>
+
+<!-- PAGE: VOCAB -->
+<div id="page-vocab" class="page active">
+  <h2>🧢 مفردات الملابس — Clothes Vocabulary</h2>
+  <div class="cards">
+    <div class="word-card">
+      <div class="emoji">🧢</div>
+      <div class="arabic">قُبَّعَةٌ</div>
+      <div class="english">Hat / Cap</div>
+      <button class="sound-btn" onclick="speak('قبعة',this)">🔊 استمع</button>
+    </div>
+    <div class="word-card">
+      <div class="emoji">👟</div>
+      <div class="arabic">حِذَاءٌ</div>
+      <div class="english">Shoe</div>
+      <button class="sound-btn" onclick="speak('حذاء',this)">🔊 استمع</button>
+    </div>
+    <div class="word-card">
+      <div class="emoji">🧤</div>
+      <div class="arabic">قُفَّازَاتٌ</div>
+      <div class="english">Gloves</div>
+      <button class="sound-btn" onclick="speak('قفازات',this)">🔊 استمع</button>
+    </div>
+    <div class="word-card">
+      <div class="emoji">👕</div>
+      <div class="arabic">قَمِيصٌ</div>
+      <div class="english">Shirt</div>
+      <button class="sound-btn" onclick="speak('قميص',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h3>📝 لَوْنُهُ / لَوْنُهَا — Its Color</h3>
+    <div class="rule-box">
+      <div style="margin-bottom:6px"><span class="tag tag-m">مذكر 🔵</span> <strong>لَوْنُهُ</strong> — للكلمات المذكّرة</div>
+      <div style="font-size:13px;color:#9e9e9e">حِذَاءٌ ← لَوْنُهُ &nbsp;|&nbsp; قَمِيصٌ ← لَوْنُهُ</div>
+    </div>
+    <div class="rule-box">
+      <div style="margin-bottom:6px"><span class="tag tag-f">مؤنث 🔴</span> <strong>لَوْنُهَا</strong> — للكلمات المؤنّثة</div>
+      <div style="font-size:13px;color:#9e9e9e">قُبَّعَةٌ ← لَوْنُهَا &nbsp;|&nbsp; قُفَّازَاتٌ ← لَوْنُهَا</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    📌 <strong>ملاحظة — لونه / لونها</strong><br>
+    🧢 قُبَّعَةٌ — مؤنث (تنتهي بـ ة) → لَوْنُهَا<br>
+    👟 حِذَاءٌ — مذكر → لَوْنُهُ<br>
+    🧤 قُفَّازَاتٌ — مؤنث (جمع) → لَوْنُهَا<br>
+    👕 قَمِيصٌ — مذكر → لَوْنُهُ
+  </div>
+</div>
+
+<!-- PAGE: COLORS -->
+<div id="page-colors" class="page">
+  <h2>🎨 الألوان — Colors</h2>
+  <div class="color-cards">
+    <div class="color-card" style="background:#fff9c4;border-color:#f9a825">
+      <div class="arabic" style="color:#5d4037">أَصْفَرُ</div>
+      <div class="english" style="color:#795548">Yellow</div>
+      <button class="sound-btn" onclick="speak('أصفر',this)">🔊 استمع</button>
+    </div>
+    <div class="color-card" style="background:#ffcdd2;border-color:#e53935">
+      <div class="arabic" style="color:#b71c1c">أَحْمَرُ</div>
+      <div class="english" style="color:#c62828">Red</div>
+      <button class="sound-btn" onclick="speak('أحمر',this)">🔊 استمع</button>
+    </div>
+    <div class="color-card" style="background:#424242;border-color:#212121">
+      <div class="arabic" style="color:#fff">أَسْوَدُ</div>
+      <div class="english" style="color:#eee">Black</div>
+      <button class="sound-btn" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.4)" onclick="speak('أسود',this)">🔊 استمع</button>
+    </div>
+    <div class="color-card" style="background:#bbdefb;border-color:#1565c0">
+      <div class="arabic" style="color:#0d47a1">أَزْرَقُ</div>
+      <div class="english" style="color:#1565c0">Blue</div>
+      <button class="sound-btn" onclick="speak('أزرق',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <div class="pattern-box">
+    <h3 style="margin-bottom:0.75rem">💬 التركيب اللغوي — Sentence Pattern</h3>
+    <div class="pattern-text">
+      <strong>أَنَا أَلْبَسُ</strong> + اسم الملبس + <span class="tag tag-m">لَوْنُهُ</span> / <span class="tag tag-f">لَوْنُهَا</span> + اللون
+    </div>
+    <div class="pattern-sub">I am wearing + clothing item + its color (m/f) + color name</div>
+  </div>
+</div>
+
+<!-- PAGE: SENTENCES -->
+<div id="page-sentences" class="page">
+  <h2>💬 الجمل — Sentences</h2>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">🧢 أَنَا أَلْبَسُ قُبَّعَةً لَوْنُهَا أَحْمَرُ.</div>
+        <div class="sentence-english">I am wearing a hat — its color is red.</div>
+        <div class="sentence-note">قُبَّعَةٌ → مؤنث → لَوْنُهَا</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس قبعة لونها أحمر',this)">🔊</button>
+    </div>
+  </div>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">👟 أَنَا أَلْبَسُ حِذَاءً لَوْنُهُ أَسْوَدُ.</div>
+        <div class="sentence-english">I am wearing a shoe — its color is black.</div>
+        <div class="sentence-note">حِذَاءٌ → مذكر → لَوْنُهُ</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس حذاء لونه أسود',this)">🔊</button>
+    </div>
+  </div>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">🧤 أَنَا أَلْبَسُ قُفَّازَاتٍ لَوْنُهَا أَزْرَقُ.</div>
+        <div class="sentence-english">I am wearing gloves — their color is blue.</div>
+        <div class="sentence-note">قُفَّازَاتٌ → مؤنث (جمع) → لَوْنُهَا</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس قفازات لونها أزرق',this)">🔊</button>
+    </div>
+  </div>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">👕 أَنَا أَلْبَسُ قَمِيصاً لَوْنُهُ أَصْفَرُ.</div>
+        <div class="sentence-english">I am wearing a shirt — its color is yellow.</div>
+        <div class="sentence-note">قَمِيصٌ → مذكر → لَوْنُهُ</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس قميصا لونه أصفر',this)">🔊</button>
+    </div>
+  </div>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">🧢 أَنَا أَلْبَسُ قُبَّعَةً لَوْنُهَا أَزْرَقُ.</div>
+        <div class="sentence-english">I am wearing a hat — its color is blue.</div>
+        <div class="sentence-note">قُبَّعَةٌ → مؤنث → لَوْنُهَا</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس قبعة لونها أزرق',this)">🔊</button>
+    </div>
+  </div>
+
+  <div class="sentence-card">
+    <div class="flex-row">
+      <div style="flex:1">
+        <div class="sentence-arabic">👟 أَنَا أَلْبَسُ حِذَاءً لَوْنُهُ أَحْمَرُ.</div>
+        <div class="sentence-english">I am wearing a shoe — its color is red.</div>
+        <div class="sentence-note">حِذَاءٌ → مذكر → لَوْنُهُ</div>
+      </div>
+      <button class="sound-btn" onclick="speak('أنا ألبس حذاء لونه أحمر',this)">🔊</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: QUIZ -->
+<div id="page-quiz" class="page">
+  <h2>🎮 اختبار — Quiz</h2>
+  <div class="quiz-wrap">
+    <div class="score-row">
+      <div class="score-item"><div class="score-num" id="q-correct" style="color:#4caf50">0</div><div class="score-lbl">✅ صح</div></div>
+      <div class="score-item"><div class="score-num" id="q-wrong" style="color:#e53935">0</div><div class="score-lbl">❌ غلط</div></div>
+      <div class="score-item"><div class="score-num" id="q-done">0</div><div class="score-lbl">من 8</div></div>
+    </div>
+    <div class="quiz-q" id="quiz-q">اضغط "ابدأ الاختبار" للبدء!</div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div style="text-align:center;margin-top:0.5rem">
+      <button class="btn btn-primary" id="quiz-start-btn" onclick="startQuiz()">ابدأ الاختبار ▶</button>
+      <button class="btn" id="quiz-next-btn" style="display:none" onclick="nextQ()">التالي ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: ACTIVITY -->
+<div id="page-activity" class="page">
+  <h2>🌸 نشاط — Activity</h2>
+  <h3>🎯 صل الملبس باللون المناسب!</h3>
+  <p style="text-align:center;font-size:13px;color:#9e9e9e;margin-bottom:1rem">اضغط على ملبس ← ثم اضغط على الجملة المناسبة</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div>
+      <div class="act-col-title">👗 الملابس</div>
+      <div id="act-clothes"></div>
+    </div>
+    <div>
+      <div class="act-col-title">💬 الجمل</div>
+      <div id="act-sentences"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem">
+    <button class="btn" onclick="resetActivity()">🔄 ابدأ من جديد</button>
+  </div>
+
+  <div id="act-result" style="display:none" class="result-banner">
+    <div style="font-size:36px;margin-bottom:8px">🏆</div>
+    <div style="font-size:22px;font-weight:700;color:#2e7d32;margin-bottom:6px">مُمْتَازٌ!</div>
+    <div style="font-size:14px;color:#558b2f">أحسنت! أكملت النشاط بنجاح ⭐⭐⭐</div>
+    <button class="btn" style="margin-top:12px" onclick="resetActivity()">🔄 العب مرة أخرى</button>
+  </div>
+</div>
+
+<script>
+// ── Navigation ──
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Speech ──
+var synth = window.speechSynthesis;
+var currentBtn = null;
+
+function speak(text, btn) {
+  if (synth.speaking) synth.cancel();
+  if (currentBtn) currentBtn.classList.remove('playing');
+
+  var utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'ar-SA';
+  utt.rate = 0.82;
+  utt.pitch = 1.05;
+
+  var voices = synth.getVoices();
+  var arVoice = voices.find(function(v){ return v.lang && v.lang.startsWith('ar'); });
+  if (arVoice) utt.voice = arVoice;
+
+  if (btn) {
+    currentBtn = btn;
+    btn.classList.add('playing');
+    utt.onend  = function(){ btn.classList.remove('playing'); currentBtn = null; };
+    utt.onerror = function(){ btn.classList.remove('playing'); currentBtn = null; };
+  }
+  synth.speak(utt);
+}
+
+// Load voices when ready
+if (synth.onvoiceschanged !== undefined) {
+  synth.onvoiceschanged = function() { synth.getVoices(); };
+}
+
+// ── Quiz ──
+var quizData = [
+  {q:'ما معنى قُبَّعَةٌ؟', opts:['Hat','Shoe','Shirt','Gloves'], ans:0, sound:'قبعة'},
+  {q:'ما معنى حِذَاءٌ؟',   opts:['Gloves','Shirt','Shoe','Hat'], ans:2, sound:'حذاء'},
+  {q:'ما معنى قَمِيصٌ؟',   opts:['Shoe','Shirt','Hat','Gloves'], ans:1, sound:'قميص'},
+  {q:'ما معنى قُفَّازَاتٌ؟', opts:['Shirt','Hat','Shoe','Gloves'], ans:3, sound:'قفازات'},
+  {q:'قُبَّعَةٌ → مذكر أم مؤنث؟', opts:['مذكر → لَوْنُهُ','مؤنث → لَوْنُهَا'], ans:1, sound:''},
+  {q:'قَمِيصٌ → مذكر أم مؤنث؟',  opts:['مؤنث → لَوْنُهَا','مذكر → لَوْنُهُ'], ans:1, sound:''},
+  {q:'أَيُّها لون أَصْفَرُ؟', opts:['Yellow','Red','Black','Blue'], ans:0, sound:'أصفر'},
+  {q:'أَيُّها لون أَزْرَقُ؟', opts:['Red','Black','Yellow','Blue'], ans:3, sound:'أزرق'},
+];
+var qi=0, correct=0, wrong=0, answered=false;
+
+function startQuiz(){
+  qi=0; correct=0; wrong=0; answered=false;
+  document.getElementById('q-correct').textContent = 0;
+  document.getElementById('q-wrong').textContent   = 0;
+  document.getElementById('q-done').textContent    = 0;
+  document.getElementById('quiz-start-btn').style.display = 'none';
+  renderQ();
+}
+
+function renderQ(){
+  if(qi >= quizData.length){
+    var star = correct >= 7 ? '🌟🌟🌟' : correct >= 5 ? '⭐⭐' : '⭐';
+    document.getElementById('quiz-q').textContent = '🎉 انتهى الاختبار! نجومك: ' + correct + '/' + quizData.length + ' ' + star;
+    document.getElementById('quiz-opts').innerHTML = '';
+    document.getElementById('quiz-next-btn').style.display = 'none';
+    document.getElementById('quiz-start-btn').style.display = 'inline-block';
+    document.getElementById('quiz-start-btn').textContent = '🔄 مرة أخرى';
+    return;
+  }
+  answered = false;
+  var d = quizData[qi];
+  document.getElementById('quiz-q').textContent = d.q;
+  if(d.sound) speak(d.sound, null);
+
+  var optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  optsEl.style.gridTemplateColumns = d.opts.length === 2 ? '1fr' : '1fr 1fr';
+  d.opts.forEach(function(o, i){
+    var b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = o;
+    b.onclick = function(){ checkAns(i, b); };
+    optsEl.appendChild(b);
+  });
+  document.getElementById('quiz-next-btn').style.display = 'none';
+}
+
+function checkAns(i, btn){
+  if(answered) return;
+  answered = true;
+  var d = quizData[qi];
+  var btns = document.querySelectorAll('.quiz-opt');
+  if(i === d.ans){
+    btn.classList.add('correct');
+    correct++;
+    speak('ممتاز', null);
+  } else {
+    btn.classList.add('wrong');
+    btns[d.ans].classList.add('correct');
+    wrong++;
+    speak('حاول مرة أخرى', null);
+  }
+  document.getElementById('q-correct').textContent = correct;
+  document.getElementById('q-wrong').textContent   = wrong;
+  document.getElementById('q-done').textContent    = qi + 1;
+  document.getElementById('quiz-next-btn').style.display = 'inline-block';
+}
+
+function nextQ(){ qi++; renderQ(); }
+
+// ── Activity ──
+var actData = [
+  {emoji:'🧢', word:'قُبَّعَةٌ',    sentence:'لَوْنُهَا أَحْمَرُ 🔴', sound:'قبعة لونها أحمر',   id:0},
+  {emoji:'👟', word:'حِذَاءٌ',      sentence:'لَوْنُهُ أَسْوَدُ ⚫',   sound:'حذاء لونه أسود',   id:1},
+  {emoji:'🧤', word:'قُفَّازَاتٌ', sentence:'لَوْنُهَا أَزْرَقُ 🔵', sound:'قفازات لونها أزرق', id:2},
+  {emoji:'👕', word:'قَمِيصٌ',     sentence:'لَوْنُهُ أَصْفَرُ 🟡',   sound:'قميص لونه أصفر',   id:3},
+];
+var selectedCloth = null, matchedCount = 0;
+
+function buildActivity(){
+  matchedCount = 0;
+  selectedCloth = null;
+  document.getElementById('act-result').style.display = 'none';
+  var clothEl = document.getElementById('act-clothes');
+  var sentEl  = document.getElementById('act-sentences');
+  clothEl.innerHTML = '';
+  sentEl.innerHTML  = '';
+
+  var shuffled = actData.slice().sort(function(){ return Math.random() - 0.5; });
+
+  actData.forEach(function(d){
+    var div = document.createElement('div');
+    div.className = 'act-item';
+    div.dataset.id = d.id;
+    div.innerHTML = '<div class="act-emoji">' + d.emoji + '</div><div class="act-text">' + d.word + '</div>';
+    div.onclick = function(){ selectCloth(d.id, div); };
+    clothEl.appendChild(div);
+  });
+
+  shuffled.forEach(function(d){
+    var div = document.createElement('div');
+    div.className = 'act-item';
+    div.dataset.id = d.id;
+    div.innerHTML = '<div class="act-sent">' + d.sentence + '</div>';
+    div.onclick = function(){ selectSentence(d.id, div); };
+    sentEl.appendChild(div);
+  });
+}
+
+function selectCloth(id, el){
+  document.querySelectorAll('#act-clothes .act-item').forEach(function(e){ e.classList.remove('selected'); });
+  selectedCloth = id;
+  el.classList.add('selected');
+  speak(actData[id].word, null);
+}
+
+function selectSentence(id, el){
+  if(el.classList.contains('matched')) return;
+  if(selectedCloth === null){ speak('اختر ملبساً أولاً', null); return; }
+  if(selectedCloth === id){
+    el.classList.add('matched');
+    var cEl = document.querySelector('#act-clothes .act-item[data-id="' + id + '"]');
+    cEl.classList.remove('selected');
+    cEl.classList.add('matched');
+    speak(actData[id].sound, null);
+    selectedCloth = null;
+    matchedCount++;
+    if(matchedCount === actData.length){
+      setTimeout(function(){ document.getElementById('act-result').style.display = 'block'; }, 500);
+    }
+  } else {
+    el.classList.add('wrong-flash');
+    setTimeout(function(){ el.classList.remove('wrong-flash'); }, 600);
+    speak('حاول مرة أخرى', null);
+  }
+}
+
+function resetActivity(){ buildActivity(); }
+
+buildActivity();
+</script>
+</body>
+</html>
